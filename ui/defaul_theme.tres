@@ -1,0 +1,16 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://sqhub61isx8c"]
+
+[ext_resource type="FontFile" uid="uid://cqklyqtodu125" path="res://assets/fonts/Mojang-Regular.ttf" id="1_gggyq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5xk8l"]
+bg_color = Color(0, 0, 0, 1)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+anti_aliasing = false
+
+[resource]
+default_font = ExtResource("1_gggyq")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_5xk8l")

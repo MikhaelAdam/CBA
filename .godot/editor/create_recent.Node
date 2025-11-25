@@ -1,0 +1,15 @@
+AnimationPlayer
+TextureRect
+ScrollContainer
+MarginContainer
+Label
+VBoxContainer
+Control
+ColorRect
+Panel
+Sprite2D
+CollisionShape2D
+Area2D
+Marker2D
+PanelContainer
+Health

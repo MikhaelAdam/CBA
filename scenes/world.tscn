@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://xs7xiehi5h31"]
+
+[ext_resource type="PackedScene" uid="uid://dh2mjye78rfol" path="res://scenes/player/player.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://b3dsvwtsyi7g5" path="res://components/hitbox.gd" id="2_rwgxs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5uuo"]
+size = Vector2(1150, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wyf3"]
+
+[node name="World" type="Node2D"]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(575, 527)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_e5uuo")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(925, 437)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("RectangleShape2D_e5uuo")
+
+[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(591, 222)
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(853, 279)
+collision_layer = 2
+script = ExtResource("2_rwgxs")
+metadata/_custom_type_script = "uid://b3dsvwtsyi7g5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("RectangleShape2D_4wyf3")
