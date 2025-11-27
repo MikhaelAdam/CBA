@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DialoogueResource" load_steps=2 format=3 uid="uid://b7pnyap7iqf1h"]
+
+[ext_resource type="Script" uid="uid://g81h26vnx6n5" path="res://components/Dialogue/DialogueResource.gd" id="1_vqog1"]
+
+[resource]
+script = ExtResource("1_vqog1")
+metadata/_custom_type_script = "uid://g81h26vnx6n5"

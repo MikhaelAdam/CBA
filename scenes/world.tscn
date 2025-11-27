@@ -1,35 +1,47 @@
 [gd_scene load_steps=5 format=3 uid="uid://xs7xiehi5h31"]
 
-[ext_resource type="PackedScene" uid="uid://dh2mjye78rfol" path="res://scenes/player/player.tscn" id="1_nnsk1"]
-[ext_resource type="Script" uid="uid://b3dsvwtsyi7g5" path="res://components/hitbox.gd" id="2_rwgxs"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5uuo"]
-size = Vector2(1150, 240)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wyf3"]
+[ext_resource type="Texture2D" uid="uid://d2eal8lrtpv7h" path="res://assets/Background/City Road.png" id="3_4wyf3"]
+[ext_resource type="Texture2D" uid="uid://cmnpiahqww7uo" path="res://assets/Background/City Close.png" id="3_71j4m"]
+[ext_resource type="Script" uid="uid://cfpnnntkiujoy" path="res://scenes/test.gd" id="4_k0juu"]
+[ext_resource type="Texture2D" uid="uid://hksl07gxuytr" path="res://assets/Background/City Far.png" id="4_qfnet"]
 
 [node name="World" type="Node2D"]
 
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-position = Vector2(575, 527)
+[node name="Node2D" type="Node2D" parent="."]
+script = ExtResource("4_k0juu")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-shape = SubResource("RectangleShape2D_e5uuo")
+[node name="Camera2D" type="Camera2D" parent="Node2D"]
+anchor_mode = 0
+process_callback = 0
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_left_margin = 0.0
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="."]
-position = Vector2(925, 437)
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(0, 120)
+transform = Transform2D(1, 0, 0, 1, 0, 120)
+follow_viewport_enabled = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
-shape = SubResource("RectangleShape2D_e5uuo")
+[node name="Parallax2D2" type="Parallax2D" parent="CanvasLayer"]
+scroll_scale = Vector2(0.1, 0)
+repeat_size = Vector2(426, 0)
+repeat_times = 3
 
-[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
-position = Vector2(591, 222)
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Parallax2D2"]
+texture = ExtResource("4_qfnet")
 
-[node name="Hitbox" type="Area2D" parent="."]
-position = Vector2(853, 279)
-collision_layer = 2
-script = ExtResource("2_rwgxs")
-metadata/_custom_type_script = "uid://b3dsvwtsyi7g5"
+[node name="Parallax2D3" type="Parallax2D" parent="CanvasLayer"]
+scroll_scale = Vector2(0.3, 0)
+repeat_size = Vector2(426, 0)
+repeat_times = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-shape = SubResource("RectangleShape2D_4wyf3")
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Parallax2D3"]
+texture = ExtResource("3_71j4m")
+
+[node name="Parallax2D" type="Parallax2D" parent="CanvasLayer"]
+scroll_scale = Vector2(1, 0)
+repeat_size = Vector2(426, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/Parallax2D"]
+texture = ExtResource("3_4wyf3")

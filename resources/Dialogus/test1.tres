@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DNode" load_steps=3 format=3 uid="uid://b5l2ceiurx805"]
+
+[ext_resource type="Script" uid="uid://dndkcuf5xhe2w" path="res://components/Dialogue/dialogue_node.gd" id="1_1wpwa"]
+[ext_resource type="Texture2D" uid="uid://008cl4kl7hyk" path="res://assets/Sprites/shumouthclose.png" id="2_w6wob"]
+
+[resource]
+script = ExtResource("1_1wpwa")
+person = "SSS"
+text = "AAAA"
+texture = ExtResource("2_w6wob")
+terminal = true
+metadata/_custom_type_script = "uid://dndkcuf5xhe2w"

@@ -7,8 +7,8 @@ const JUMP_VELOCITY = -450.0
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
+	#if not is_on_floor():
+		#velocity += get_gravity() * delta
 
 	# Handle jump.
 	if Input.is_action_just_pressed("up") or Input.is_action_just_pressed("jump")  and is_on_floor():

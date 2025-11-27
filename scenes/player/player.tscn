@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://dh2mjye78rfol"]
 
 [ext_resource type="Script" uid="uid://cty6sl2u8nthp" path="res://scenes/player/player.gd" id="1_8afob"]
-[ext_resource type="Script" uid="uid://8hh4wmn65wg4" path="res://components/hurtbox.gd" id="2_dovo2"]
-[ext_resource type="Script" uid="uid://pnbnmc2xj8qm" path="res://components/health.gd" id="3_gmlin"]
+[ext_resource type="Script" uid="uid://8hh4wmn65wg4" path="res://components/Health/hurtbox.gd" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://pnbnmc2xj8qm" path="res://components/Health/health.gd" id="3_gmlin"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 18.0
@@ -19,11 +19,6 @@ health = NodePath("Health")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CapsuleShape2D_x7p2l")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-process_callback = 0
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-
 [node name="Hurtbox" type="Area2D" parent="."]
 collision_mask = 6
 monitorable = false
@@ -35,7 +30,6 @@ shape = SubResource("CircleShape2D_dovo2")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("3_gmlin")
-health = null
 metadata/_custom_type_script = "uid://pnbnmc2xj8qm"
 
 [node name="Direction" type="Marker2D" parent="."]
@@ -50,5 +44,10 @@ monitorable = false
 shape = SubResource("CircleShape2D_gmlin")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
 
 [connection signal="recieved_damage" from="Hurtbox" to="." method="_on_hurtbox_recieved_damage"]
